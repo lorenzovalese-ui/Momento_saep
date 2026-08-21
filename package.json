@@ -1,0 +1,18 @@
+{
+  "name": "momento_saep",
+  "version": "1.0.0",
+  "description": "API do projeto Momento SAEP",
+  "main": "servers.js",
+  "type": "module",
+  "scripts": {
+    "start": "node servers.js",
+    "dev": "node --watch servers.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "fastify": "^5.12.1",
+    "pg": "^8.23.0"
+  }
+}
