@@ -1,23 +1,107 @@
-### 
+### 1 - LISTAR USUARIOS
 GET http://localhost:3000/usuarios
 
 
-
-### 
+### 2 - CADASTRAR USUARIO
 POST http://localhost:3000/usuarios
 Content-Type: application/json
 
 {
-    "nome": "Lorenzo",
-    "email": "lorenzo@email.com",
-    "senha": "123456"
+  "nome": "Joao",
+  "email": "joao@email.com",
+  "senha": "123456"
 }
 
-### 
+
+### 3 - LOGIN
 POST http://localhost:3000/login
 Content-Type: application/json
 
 {
-    "nome": "Lorenzo",
-    "senha": "123456"
+  "nome": "Joao",
+  "senha": "123456"
 }
+
+
+### 4 - LISTAR PRODUTOS
+GET http://localhost:3000/produtos
+
+
+### 5 - FILTRAR PRODUTOS
+GET http://localhost:3000/produtos?busca=martelo
+
+
+### 6 - CADASTRAR PRODUTO
+POST http://localhost:3000/produtos
+Content-Type: application/json
+
+{
+  "nome_produto": "Martelo",
+  "descricao_produto": "Martelo para uso geral",
+  "tamanho": "M",
+  "peso": "1.5",
+  "tipo_cabo": "Madeira",
+  "cabeca": "Aco",
+  "revestimento_isolante": "Borracha",
+  "ponta_imantada": false,
+  "quantidade": 10,
+  "minimo_estoque": 5
+}
+
+
+### 7 - EDITAR PRODUTO
+PUT http://localhost:3000/produtos/1
+Content-Type: application/json
+
+{
+  "nome_produto": "Martelo Grande",
+  "descricao_produto": "Martelo para uso geral",
+  "tamanho": "G",
+  "peso": "2.0",
+  "tipo_cabo": "Madeira",
+  "cabeca": "Aco",
+  "revestimento_isolante": "Borracha",
+  "ponta_imantada": false,
+  "quantidade": 15,
+  "minimo_estoque": 5
+}
+
+
+### 8 - ENTRADA DE ESTOQUE
+POST http://localhost:3000/movimentacoes
+Content-Type: application/json
+
+{
+  "usuario_id": 1,
+  "produto_id": 1,
+  "tipo": "entrada",
+  "quantidade": 5
+}
+
+
+### 9 - SAIDA DE ESTOQUE
+POST http://localhost:3000/movimentacoes
+Content-Type: application/json
+
+{
+  "usuario_id": 1,
+  "produto_id": 1,
+  "tipo": "saida",
+  "quantidade": 3
+}
+
+
+### 10 - TESTAR ESTOQUE INSUFICIENTE
+POST http://localhost:3000/movimentacoes
+Content-Type: application/json
+
+{
+  "usuario_id": 1,
+  "produto_id": 1,
+  "tipo": "saida",
+  "quantidade": 100
+}
+
+
+### 11 - DELETAR PRODUTO
+DELETE http://localhost:3000/produtos/1
